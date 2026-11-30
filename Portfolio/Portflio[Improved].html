@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ehrnell Dela Cruz | Portfolio</title>
+<meta name="description" content="Portfolio of Ehrnell G. Dela Cruz, BS Information Systems student at La Verdad Christian College, aiming to become a solutions and cloud architect.">
+<meta name="theme-color" content="#131211">
+<meta property="og:title" content="Ehrnell Dela Cruz | Portfolio">
+<meta property="og:description" content="BS Information Systems student building Python, Java, web interfaces and database systems.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+/* ============================================================
+   Design tokens
+   Bootstrap's own variables are overridden here, so every
+   Bootstrap component (navbar, buttons, accordion, list group,
+   modal, form, toast) picks up the theme without extra classes.
+   ============================================================ */
+:root[data-bs-theme="dark"] {
+  --ink-deep: #0d0c0c;
+  --ink-page: #131211;
+  --ink-surface: #1a1816;
+  --ink-raised: #242120;
+  --ink-text: #f2ede4;
+  --ink-text-2: #b4ada1;
+  --ink-muted: #8f887c;
+  --crimson: #7a1616;
+  --crimson-text: #e07a73;
+  --ivory: #f3eee4;
+  --line: rgba(242, 237, 228, 0.12);
+  --line-strong: rgba(242, 237, 228, 0.28);
+
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --bs-font-sans-serif: var(--font-body);
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: 1rem;
+  --bs-body-line-height: 1.6;
+  --bs-body-bg: var(--ink-page);
+  --bs-body-bg-rgb: 19, 18, 17;
+  --bs-body-color: var(--ink-text);
+  --bs-body-color-rgb: 242, 237, 228;
+  --bs-emphasis-color: var(--ink-text);
+  --bs-secondary-color: var(--ink-text-2);
+  --bs-secondary-color-rgb: 180, 173, 161;
+  --bs-tertiary-color: var(--ink-muted);
+  --bs-tertiary-color-rgb: 143, 136, 124;
+  --bs-secondary-bg: var(--ink-surface);
+  --bs-tertiary-bg: var(--ink-surface);
+  --bs-heading-color: var(--ink-text);
+  --bs-border-color: var(--line);
+  --bs-border-color-translucent: var(--line);
+  --bs-border-radius: 0.5rem;
+  --bs-border-radius-lg: 0.75rem;
+  --bs-link-color: var(--crimson-text);
+  --bs-link-color-rgb: 224, 122, 115;
+  --bs-link-hover-color: #f0a29c;
+  --bs-link-hover-color-rgb: 240, 162, 156;
+  --bs-focus-ring-color: rgba(224, 122, 115, 0.35);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; }
+section[id] { scroll-margin-top: 64px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
+:focus-visible { outline: 2px solid var(--crimson-text); outline-offset: 3px; }
+
+.container { max-width: 1180px; }
+.section { padding-block: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--line); }
+.section-title { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 2.5rem; }
+.small-heading { font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; color: var(--ink-muted); margin-bottom: 0.75rem; }
+
+/* ============================================================
+   Buttons (Bootstrap .btn-light / .btn-outline-light, restyled)
+   ============================================================ */
+.btn { --bs-btn-font-weight: 500; --bs-btn-border-radius: 0.5rem; }
+.btn-lg { --bs-btn-padding-y: 0.75rem; --bs-btn-padding-x: 1.5rem; --bs-btn-font-size: 1rem; }
+.btn-light {
+  --bs-btn-color: #131211;
+  --bs-btn-bg: var(--ink-text);
+  --bs-btn-border-color: var(--ink-text);
+  --bs-btn-hover-color: var(--ink-text);
+  --bs-btn-hover-bg: var(--crimson);
+  --bs-btn-hover-border-color: var(--crimson);
+  --bs-btn-active-color: var(--ink-text);
+  --bs-btn-active-bg: #5e1010;
+  --bs-btn-active-border-color: #5e1010;
+  --bs-btn-focus-shadow-rgb: 224, 122, 115;
+}
+.btn-outline-light {
+  --bs-btn-color: var(--ink-text);
+  --bs-btn-border-color: var(--line-strong);
+  --bs-btn-hover-color: var(--ink-text);
+  --bs-btn-hover-bg: var(--ink-raised);
+  --bs-btn-hover-border-color: rgba(242, 237, 228, 0.5);
+  --bs-btn-active-color: var(--ink-text);
+  --bs-btn-active-bg: var(--ink-raised);
+  --bs-btn-active-border-color: rgba(242, 237, 228, 0.5);
+  --bs-btn-focus-shadow-rgb: 224, 122, 115;
+}
+.btn:active { transform: scale(0.98); }
+.btn-touch { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ============================================================
+   Loader
+   ============================================================ */
+.loader {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  background: var(--ink-deep);
+  transition: opacity 400ms var(--ease), visibility 400ms var(--ease);
+}
+.loader.is-hidden { opacity: 0; visibility: hidden; }
+.loader img { width: 56px; height: 56px; object-fit: contain; }
+.loader p { margin: 0; font-size: 0.875rem; color: var(--ink-muted); }
+
+/* ============================================================
+   Navbar (Bootstrap .navbar, solid, no blur)
+   ============================================================ */
+.navbar {
+  --bs-navbar-padding-y: 0.75rem;
+  --bs-navbar-color: var(--ink-text-2);
+  --bs-navbar-hover-color: var(--ink-text);
+  --bs-navbar-active-color: var(--ink-text);
+  background: var(--ink-page);
+  border-bottom: 1px solid var(--line);
+}
+.navbar-brand { display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-size: 1.25rem; color: var(--ink-text); }
+.navbar-brand img { width: 36px; height: 36px; object-fit: contain; }
+.navbar-nav .nav-link { font-size: 0.9375rem; font-weight: 500; transition: color 150ms var(--ease); }
+.navbar-nav .nav-link.active {
+  text-decoration: underline;
+  text-decoration-color: var(--crimson-text);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+.navbar-toggler { min-width: 44px; min-height: 44px; }
+.navbar-nav .nav-link.btn { padding: 0.375rem 0.875rem; text-decoration: none; background-color: var(--bs-btn-bg); border: var(--bs-btn-border-width) solid var(--bs-btn-border-color); }
+.navbar-nav .nav-link.btn-light { color: #131211; }
+.navbar-nav .nav-link.btn-light:hover,
+.navbar-nav .nav-link.btn-light.active { color: var(--ink-text); background-color: var(--crimson); border-color: var(--crimson); }
+@media (max-width: 767.98px) {
+  .navbar-collapse { padding-bottom: 1rem; }
+  .navbar-nav .nav-link { min-height: 44px; display: flex; align-items: center; }
+  .navbar-nav .nav-link.btn { justify-content: center; margin-top: 0.5rem; }
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero { min-height: min(100svh, 800px); display: flex; align-items: center; padding-block: 6rem 4rem; }
+.hero h1 {
+  font-size: clamp(3.25rem, 9vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+.hero h1 span { display: block; }
+.hero-role { font-size: 1.25rem; line-height: 1.4; color: var(--ink-text-2); margin-bottom: 1rem; }
+.hero-lead { max-width: 34rem; color: var(--ink-text-2); margin-bottom: 2rem; }
+.hero-portrait { max-width: 420px; margin: 0; }
+@media (max-width: 767.98px) { .hero-portrait { max-width: 300px; } }
+.hero-portrait img {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top center;
+  background: var(--ink-surface); border: 1px solid var(--line); border-radius: 0.75rem;
+}
+
+/* One entrance on load, started after the loader leaves */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { opacity: 0; }
+  body.is-ready .rise { animation: rise 600ms var(--ease) forwards; animation-delay: calc(var(--i, 0) * 70ms); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ============================================================
+   Projects: ruled rows, alternating sides
+   ============================================================ */
+.project { padding-block: 2.5rem; border-top: 1px solid var(--line); }
+.project:last-child { border-bottom: 1px solid var(--line); }
+.thumb {
+  position: relative; display: block; width: 100%; padding: 0; aspect-ratio: 16 / 10;
+  background: var(--ink-deep); border: 1px solid var(--line); border-radius: 0.5rem; overflow: hidden;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+button.thumb { cursor: pointer; transition: border-color 150ms var(--ease); }
+button.thumb:hover { border-color: var(--line-strong); }
+.play-badge {
+  position: absolute; right: 1rem; bottom: 1rem;
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.875rem;
+  background: var(--ink-text); color: #131211; border-radius: 0.375rem;
+  font-size: 0.875rem; font-weight: 500;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+button.thumb:hover .play-badge { background: var(--crimson); color: var(--ink-text); }
+.project-title { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; margin-bottom: 0.75rem; }
+.project-tag { font-size: 0.875rem; color: var(--ink-muted); margin-bottom: 1.5rem; }
+
+/* ============================================================
+   About: the one light surface on the page
+   ============================================================ */
+.about-panel {
+  --bs-body-color: #1c1917;
+  --bs-secondary-color: #4a443d;
+  --bs-border-color: rgba(28, 25, 23, 0.16);
+  --bs-link-color: #8a1a1a;
+  --bs-link-hover-color: #5e1010;
+  background: var(--ivory); color: var(--bs-body-color); border-radius: 1rem; overflow: hidden;
+}
+.about-panel h2 { color: #1c1917; margin-bottom: 1.5rem; }
+.about-statement { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.25; margin-bottom: 1rem; color: #1c1917; }
+.about-facts { margin: 2rem 0 0; }
+.about-facts > div { padding-block: 0.875rem; border-top: 1px solid var(--bs-border-color); }
+.about-facts dt { font-size: 0.875rem; font-weight: 500; color: var(--bs-secondary-color); }
+.about-facts dd { margin: 0; font-weight: 500; }
+.about-photo { width: 100%; height: 100%; min-height: 340px; object-fit: cover; object-position: top center; display: block; }
+
+/* ============================================================
+   Skills: numbered process + Bootstrap accordions
+   ============================================================ */
+.process { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.process li {
+  counter-increment: step;
+  display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 1rem;
+  padding-block: 1rem; border-top: 1px solid var(--line);
+}
+.process li:last-child { border-bottom: 1px solid var(--line); }
+.process li::before {
+  content: counter(step, decimal-leading-zero);
+  grid-row: span 2; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.4; color: var(--crimson-text);
+}
+.process h4 { font-size: 1rem; font-weight: 600; margin: 0; }
+.process p { margin: 0.125rem 0 0; font-size: 0.9375rem; color: var(--ink-text-2); }
+
+.accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-color: var(--ink-text);
+  --bs-accordion-border-color: var(--line);
+  --bs-accordion-border-radius: 0.5rem;
+  --bs-accordion-inner-border-radius: calc(0.5rem - 1px);
+  --bs-accordion-btn-color: var(--ink-text);
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-color: var(--ink-text);
+  --bs-accordion-active-bg: var(--ink-surface);
+  --bs-accordion-btn-padding-y: 0.875rem;
+  --bs-accordion-btn-focus-box-shadow: none;
+}
+.accordion-header { font-family: var(--font-body); font-size: 1rem; }
+.accordion-button { font-weight: 500; }
+:root[data-bs-theme="dark"] .accordion-button::after,
+:root[data-bs-theme="dark"] .accordion-button:not(.collapsed)::after { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23b4ada1' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e"); }
+.accordion-button:focus-visible { outline: 2px solid var(--crimson-text); outline-offset: -2px; }
+.accordion-body p { color: var(--ink-text-2); margin-bottom: 0.75rem; }
+.accordion-body ul { margin: 0; padding-left: 1.125rem; color: var(--ink-muted); font-size: 0.9375rem; }
+
+/* ============================================================
+   Achievements: ledger built from Bootstrap .list-group
+   ============================================================ */
+.ledger {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-color: var(--ink-text);
+  --bs-list-group-border-color: var(--line);
+  --bs-list-group-action-color: var(--ink-text);
+  --bs-list-group-action-hover-color: var(--ink-text);
+  --bs-list-group-action-hover-bg: var(--ink-surface);
+  --bs-list-group-action-active-color: var(--ink-text);
+  --bs-list-group-action-active-bg: var(--ink-raised);
+  --bs-list-group-item-padding-y: 1.5rem;
+  --bs-list-group-item-padding-x: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.ledger .list-group-item { transition: background-color 150ms var(--ease); }
+.ledger h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.25rem; }
+.ledger p { margin: 0; color: var(--ink-text-2); }
+.ledger .when { font-size: 0.9375rem; color: var(--ink-muted); }
+.ledger .view { color: var(--crimson-text); font-size: 0.9375rem; font-weight: 500; }
+
+/* ============================================================
+   Contact
+   ============================================================ */
+.email-link {
+  display: inline-block; font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1.1; padding-block: 0.5rem; color: var(--ink-text); text-decoration: none; word-break: break-word;
+  transition: color 150ms var(--ease);
+}
+.email-link:hover { color: var(--crimson-text); }
+.contact-list { list-style: none; margin: 2rem 0 0; padding: 0; }
+.contact-list li { display: flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; border-top: 1px solid var(--line); }
+.contact-list li:last-child { border-bottom: 1px solid var(--line); }
+.contact-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-text); text-decoration: none; transition: color 150ms var(--ease); }
+.contact-list a:hover { color: var(--crimson-text); }
+.contact-list i { width: 1.25rem; text-align: center; color: var(--ink-muted); }
+.form-label { font-size: 0.875rem; font-weight: 500; color: var(--ink-text-2); }
+.form-control {
+  padding: 0.75rem 0.875rem;
+  background-color: var(--ink-surface); border-color: var(--line); color: var(--ink-text);
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+.form-control:focus { background-color: var(--ink-surface); color: var(--ink-text); border-color: var(--crimson-text); box-shadow: 0 0 0 0.2rem rgba(224, 122, 115, 0.25); }
+.form-control::placeholder { color: var(--ink-muted); }
+textarea.form-control { min-height: 8.5rem; }
+.form-feedback { font-size: 0.9375rem; color: var(--ink-text-2); }
+
+/* ============================================================
+   Modals, toast, footer
+   ============================================================ */
+.modal {
+  --bs-modal-bg: var(--ink-surface);
+  --bs-modal-color: var(--ink-text);
+  --bs-modal-border-color: var(--line);
+  --bs-modal-header-border-color: var(--line);
+  --bs-modal-border-radius: 0.75rem;
+  --bs-modal-inner-border-radius: calc(0.75rem - 1px);
+}
+.modal-backdrop { --bs-backdrop-bg: #000; --bs-backdrop-opacity: 0.8; }
+.modal-title { font-family: var(--font-display); font-size: 1.5rem; }
+.achieve-photo { display: block; width: 100%; max-height: 68vh; object-fit: contain; background: var(--ink-deep); }
+.photo-close { width: 2.5rem; height: 2.5rem; padding: 0; opacity: 1; filter: none; border-radius: 0.5rem; background: rgba(13, 12, 12, 0.78) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / 0.875rem auto no-repeat; }
+.photo-close:hover { background-color: var(--crimson); }
+.achieve-caption { padding: 1.25rem 1.5rem 1.5rem; }
+.achieve-caption h3 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+.achieve-caption p { margin: 0; color: var(--ink-text-2); }
+.toast { --bs-toast-bg: var(--ink-raised); --bs-toast-color: var(--ink-text); --bs-toast-border-color: var(--line); }
+footer { background: var(--ink-deep); border-top: 1px solid var(--line); padding-block: 2rem; font-size: 0.9375rem; color: var(--ink-muted); }
+footer a { display: inline-block; padding-block: 0.75rem; color: var(--ink-text); text-decoration: none; }
+footer a:hover { color: var(--crimson-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 1ms !important; }
+}
+</style>
+<noscript><style>.loader { display: none; } .rise { opacity: 1 !important; animation: none !important; }</style></noscript>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navLinks" data-bs-root-margin="-72px 0px -60% 0px" tabindex="0">
+
+<a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-light text-dark rounded" style="z-index:3000" href="#main">Skip to content</a>
+
+<!-- Loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="./Mga Larawan/LOWGOW .png" alt="">
+  <p>Loading</p>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-md fixed-top" data-bs-theme="dark" aria-label="Primary">
+  <div class="container">
+    <a class="navbar-brand" href="#top">
+      <img src="./Mga Larawan/LOWGOW .png" alt="">
+      <span>Ehrnell Dela Cruz</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-md-center gap-md-2" id="navLinks">
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#achievements">Achievements</a></li>
+        <li class="nav-item ms-md-2"><a class="nav-link btn btn-light btn-sm" href="#contact">Get in touch</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="row gy-5 gx-lg-5 align-items-center">
+        <div class="col-md-7">
+          <h1 class="rise" style="--i:0"><span>Ehrnell</span> <span>Dela Cruz</span></h1>
+          <p class="hero-role rise" style="--i:1">Aspiring Solutions Architect and Cloud Architect</p>
+          <p class="hero-lead rise" style="--i:2">BS Information Systems student at La Verdad Christian College, building Python, Java, web interfaces and database systems.</p>
+          <div class="d-flex flex-wrap gap-3 rise" style="--i:3">
+            <a class="btn btn-light btn-lg" href="#projects">View projects</a>
+            <a class="btn btn-outline-light btn-lg" href="#about">About me</a>
+          </div>
+        </div>
+        <div class="col-md-5">
+          <figure class="hero-portrait ms-md-auto rise" style="--i:2">
+            <img src="./Mga Larawan/Larawan_5.5.png" alt="Portrait of Ehrnell G. Dela Cruz" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+
+      <article class="project">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-7">
+            <button type="button" class="thumb"
+                    data-bs-toggle="modal" data-bs-target="#videoModal"
+                    data-video="./Mga Bidyow/PYQiuz Game.mp4" data-title="Terminal-Based Programming Quiz"
+                    aria-label="Watch the Terminal-Based Programming Quiz demo">
+              <img src="./Mga Larawan/Larawan_9.png" alt="" loading="lazy">
+              <span class="play-badge"><i class="bi bi-play-fill" aria-hidden="true"></i> Watch demo</span>
+            </button>
+          </div>
+          <div class="col-lg-5">
+            <h3 class="project-title">Terminal-Based Programming Quiz</h3>
+            <p class="text-body-secondary">A multi-stage programming quiz that runs interactively in the terminal.</p>
+            <p class="project-tag">Python</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="row g-4 g-lg-5 align-items-center flex-lg-row-reverse">
+          <div class="col-lg-7">
+            <button type="button" class="thumb"
+                    data-bs-toggle="modal" data-bs-target="#videoModal"
+                    data-video="./Mga Bidyow/Dice Game.mp4" data-title="Terminal-Based Dice Game"
+                    aria-label="Watch the Terminal-Based Dice Game demo">
+              <img src="./Mga Larawan/Larawan_10.png" alt="" loading="lazy">
+              <span class="play-badge"><i class="bi bi-play-fill" aria-hidden="true"></i> Watch demo</span>
+            </button>
+          </div>
+          <div class="col-lg-5">
+            <h3 class="project-title">Terminal-Based Dice Game</h3>
+            <p class="text-body-secondary">A turn-based dice game for the terminal, played against a simulated opponent.</p>
+            <p class="project-tag">Java</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-7">
+            <div class="thumb">
+              <img src="./Mga Larawan/Larawan_1.png" alt="Screenshot of the personal portfolio project" loading="lazy">
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <h3 class="project-title">Personal Portfolio</h3>
+            <p class="text-body-secondary">A portfolio site built with semantic HTML, CSS, Bootstrap and JavaScript.</p>
+            <p class="project-tag">HTML, CSS, Bootstrap, JavaScript</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-panel" data-bs-theme="light">
+        <div class="row g-0">
+          <div class="col-lg-7 p-4 p-md-5">
+            <h2 class="section-title mb-4">About</h2>
+            <p class="about-statement">I enjoy breaking complex problems down into clean blueprints before writing a single line of code.</p>
+            <p class="text-body-secondary mb-0">Right now I am building strong fundamentals across Python, Java, web interfaces and database design, on my path toward becoming a solutions and cloud architect.</p>
+
+            <dl class="about-facts">
+              <div class="row gx-3"><dt class="col-sm-4">Course</dt><dd class="col-sm-8">Bachelor of Science in Information Systems</dd></div>
+              <div class="row gx-3"><dt class="col-sm-4">School</dt><dd class="col-sm-8">La Verdad Christian College</dd></div>
+              <div class="row gx-3"><dt class="col-sm-4">Location</dt><dd class="col-sm-8">Mexico, Pampanga</dd></div>
+              <div class="row gx-3"><dt class="col-sm-4">Birthday</dt><dd class="col-sm-8">February 1, 2007</dd></div>
+              <div class="row gx-3"><dt class="col-sm-4">Currently</dt><dd class="col-sm-8">Learning, practicing and building projects to sharpen my skills</dd></div>
+            </dl>
+          </div>
+          <div class="col-lg-5">
+            <img class="about-photo" src="./Mga Larawan/Larawan_1.5.png" alt="Ehrnell G. Dela Cruz" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="row gy-5 gx-lg-5">
+        <div class="col-lg-5">
+          <p class="small-heading">How I work</p>
+          <ol class="process">
+            <li><h4>Discover</h4><p>Clarify the system goals, user constraints and reliability targets.</p></li>
+            <li><h4>Define and blueprint</h4><p>Map schemas, service boundaries and interface wireframes.</p></li>
+            <li><h4>Design and model</h4><p>Structure relational tables and clear, legible layouts.</p></li>
+            <li><h4>Develop</h4><p>Write modular Python, Java, SQL and semantic web code.</p></li>
+            <li><h4>Verify and deliver</h4><p>Check edge cases, then deliver a working system.</p></li>
+          </ol>
+        </div>
+
+        <div class="col-lg-7">
+          <p class="small-heading">Technical</p>
+          <div class="accordion mb-5" id="technicalSkills">
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#sk-python" aria-expanded="true" aria-controls="sk-python">Python</button></h3>
+              <div id="sk-python" class="accordion-collapse collapse show" data-bs-parent="#technicalSkills">
+                <div class="accordion-body"><p>Building CLI tools, automation scripts and structured logic workflows.</p>
+                  <ul><li>Control flow and modular functions</li><li>Terminal input validation</li><li>Algorithmic problem solving</li></ul></div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sk-web" aria-expanded="false" aria-controls="sk-web">Web programming</button></h3>
+              <div id="sk-web" class="accordion-collapse collapse" data-bs-parent="#technicalSkills">
+                <div class="accordion-body"><p>Building accessible, responsive interfaces with semantic HTML, CSS and JavaScript.</p>
+                  <ul><li>Semantic markup and readable contrast</li><li>Responsive grid layouts</li><li>Interactive DOM and state</li></ul></div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sk-db" aria-expanded="false" aria-controls="sk-db">Database</button></h3>
+              <div id="sk-db" class="accordion-collapse collapse" data-bs-parent="#technicalSkills">
+                <div class="accordion-body"><p>Designing normalized relational schemas and structured queries for reliable data.</p>
+                  <ul><li>Entity-relationship modeling</li><li>Primary and foreign key constraints</li><li>SQL querying and indexing</li></ul></div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sk-crypto" aria-expanded="false" aria-controls="sk-crypto">Cryptocurrency</button></h3>
+              <div id="sk-crypto" class="accordion-collapse collapse" data-bs-parent="#technicalSkills">
+                <div class="accordion-body"><p>Exploring decentralized ledgers, cryptographic hashing and consensus mechanisms.</p>
+                  <ul><li>Public-key cryptography</li><li>Distributed consensus models</li><li>Ledger immutability</li></ul></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="small-heading">Analytical</p>
+          <div class="accordion" id="analyticalSkills">
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#sk-concept" aria-expanded="true" aria-controls="sk-concept">Conceptualization</button></h3>
+              <div id="sk-concept" class="accordion-collapse collapse show" data-bs-parent="#analyticalSkills">
+                <div class="accordion-body"><p>Translating abstract requirements into coherent system blueprints before writing code.</p>
+                  <ul><li>System boundary mapping</li><li>User flow decomposition</li><li>Trade-off analysis</li></ul></div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sk-stats" aria-expanded="false" aria-controls="sk-stats">Statistics</button></h3>
+              <div id="sk-stats" class="accordion-collapse collapse" data-bs-parent="#analyticalSkills">
+                <div class="accordion-body"><p>Interpreting distributions, variance and empirical signals to guide technical decisions.</p>
+                  <ul><li>Descriptive and inferential analysis</li><li>Probability modeling</li><li>Data-driven evaluation</li></ul></div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sk-comm" aria-expanded="false" aria-controls="sk-comm">Communication</button></h3>
+              <div id="sk-comm" class="accordion-collapse collapse" data-bs-parent="#analyticalSkills">
+                <div class="accordion-body"><p>Explaining technical ideas clearly to peers, instructors and stakeholders.</p>
+                  <ul><li>Structured documentation</li><li>Technical presentation</li><li>Active collaboration</li></ul></div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sk-lit" aria-expanded="false" aria-controls="sk-lit">Literature</button></h3>
+              <div id="sk-lit" class="accordion-collapse collapse" data-bs-parent="#analyticalSkills">
+                <div class="accordion-body"><p>Studying narrative structure, close reading and precision of written expression.</p>
+                  <ul><li>Critical text analysis</li><li>Editorial clarity</li><li>Structured argumentation</li></ul></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="section" id="achievements">
+    <div class="container">
+      <h2 class="section-title">Achievements</h2>
+      <div class="list-group list-group-flush ledger">
+        <button type="button" class="list-group-item list-group-item-action text-start" data-bs-toggle="modal" data-bs-target="#achieveGrad">
+          <div class="row align-items-baseline gy-2">
+            <div class="col-md-3 when">S.Y. 2024–2025</div>
+            <div class="col-md-7"><h3>High School Graduate</h3><p>Recognized by the school for outstanding work as a student.</p></div>
+            <div class="col-md-2 text-md-end view">View photo <i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>
+          </div>
+        </button>
+        <button type="button" class="list-group-item list-group-item-action text-start" data-bs-toggle="modal" data-bs-target="#achieveHonors">
+          <div class="row align-items-baseline gy-2">
+            <div class="col-md-3 when">Senior High School</div>
+            <div class="col-md-7"><h3>With Honors and High Honors</h3><p>Recognized for academic excellence across multiple quarters and semesters.</p></div>
+            <div class="col-md-2 text-md-end view">View photos <i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>
+          </div>
+        </button>
+        <button type="button" class="list-group-item list-group-item-action text-start" data-bs-toggle="modal" data-bs-target="#achieveWI">
+          <div class="row align-items-baseline gy-2">
+            <div class="col-md-3 when">2025</div>
+            <div class="col-md-7"><h3>Work Immersion Awardee</h3><p>Recognized for outstanding performance in Work Immersion.</p></div>
+            <div class="col-md-2 text-md-end view">View photo <i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="row gy-5 gx-lg-5">
+        <div class="col-lg-6">
+          <h2 class="section-title mb-4">Contact</h2>
+          <p class="text-body-secondary mb-4" style="max-width:30rem">Open to academic collaborations, software prototyping and systems architecture study.</p>
+          <a class="email-link" href="mailto:Ehrnellg@gmail.com">Ehrnellg@gmail.com</a>
+          <div class="mt-3">
+            <button type="button" class="btn btn-outline-light btn-touch" id="copyEmailBtn"><i class="bi bi-clipboard me-2" aria-hidden="true"></i><span>Copy email</span></button>
+          </div>
+          <ul class="contact-list">
+            <li><i class="bi bi-instagram" aria-hidden="true"></i><a href="https://www.instagram.com/irl_ehrnie/" target="_blank" rel="noopener">@irl_ehrnie<span class="visually-hidden"> on Instagram (opens in a new tab)</span></a></li>
+            <li><i class="bi bi-facebook" aria-hidden="true"></i><span><span class="visually-hidden">Facebook: </span>Ehrnell Gonzales Dela Cruz</span></li>
+            <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span><span class="visually-hidden">Location: </span>Mexico, Pampanga</span></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-6">
+          <form id="contactForm" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="cName" class="form-label">Your name</label>
+              <input type="text" class="form-control" id="cName" name="name" autocomplete="name" required>
+              <div class="invalid-feedback">Enter your name.</div>
+            </div>
+            <div class="mb-3">
+              <label for="cTel" class="form-label">Phone number (optional)</label>
+              <input type="tel" class="form-control" id="cTel" name="tel" autocomplete="tel" placeholder="09XX-XXX-XXXX">
+            </div>
+            <div class="mb-4">
+              <label for="cMsg" class="form-label">Message</label>
+              <textarea class="form-control" id="cMsg" name="msg" required></textarea>
+              <div class="invalid-feedback">Enter a message.</div>
+            </div>
+            <div class="d-flex flex-wrap gap-3">
+              <button type="submit" class="btn btn-light btn-lg">Send message</button>
+              <button type="button" class="btn btn-outline-light btn-lg" id="copyMsgBtn" hidden>Copy message</button>
+            </div>
+            <p class="form-feedback mt-3 mb-0" id="formFeedback" role="status" hidden>Your email app should open with the message filled in. If it does not, use Copy message and send it to Ehrnellg@gmail.com.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container d-flex flex-wrap justify-content-between gap-2">
+    <span>&copy; 2026 Ehrnell G. Dela Cruz. All rights reserved</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<!-- Video modal -->
+<div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="videoModalTitle"></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="ratio ratio-16x9"><video id="demoVideo" controls playsinline preload="none"></video></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Achievement modals -->
+<div class="modal fade" id="achieveGrad" tabindex="-1" aria-labelledby="achieveGradTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <button type="button" class="btn-close photo-close position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal" aria-label="Close"></button>
+      <img class="achieve-photo" src="./Mga Larawan/Diploma.jfif" alt="High school diploma">
+      <div class="achieve-caption"><h3 id="achieveGradTitle">High School Graduate</h3><p>S.Y. 2024–2025. Recognized by the school for outstanding work as a student.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="achieveHonors" tabindex="-1" aria-labelledby="achieveHonorsTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <button type="button" class="btn-close photo-close position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal" aria-label="Close"></button>
+      <div id="honorsCarousel" class="carousel slide" aria-label="Honors photos">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#honorsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="High honors"></button>
+          <button type="button" data-bs-target="#honorsCarousel" data-bs-slide-to="1" aria-label="Honors"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active"><img class="achieve-photo" src="./Mga Larawan/High honors.jfif" alt="High honors certificate"></div>
+          <div class="carousel-item"><img class="achieve-photo" src="./Mga Larawan/Honors.jfif" alt="Honors certificate"></div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#honorsCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous</span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#honorsCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span></button>
+      </div>
+      <div class="achieve-caption"><h3 id="achieveHonorsTitle">With Honors and High Honors</h3><p>Senior High School. Recognized for academic excellence across multiple quarters and semesters.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="achieveWI" tabindex="-1" aria-labelledby="achieveWITitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <button type="button" class="btn-close photo-close position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal" aria-label="Close"></button>
+      <img class="achieve-photo" src="./Mga Larawan/WI Award.jfif" alt="Work Immersion award">
+      <div class="achieve-caption"><h3 id="achieveWITitle">Work Immersion Awardee</h3><p>2025. Recognized for outstanding performance in Work Immersion.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="copyToast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body" id="copyToastBody"></div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script>
+(function () {
+  var EMAIL = 'Ehrnellg@gmail.com';
+
+  /* Loader: hide once the page has loaded, then start the hero entrance */
+  var loader = document.getElementById('loader');
+  var done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    loader.classList.add('is-hidden');
+    document.body.classList.add('is-ready');
+    setTimeout(function () { loader.remove(); }, 450);
+  }
+  window.addEventListener('load', function () { setTimeout(finish, 250); });
+  setTimeout(finish, 3000); // safety net if an image never finishes
+
+  /* Close the mobile menu after choosing a link */
+  var menu = document.getElementById('navMenu');
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a') && menu.classList.contains('show')) {
+      bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    }
+  });
+
+  /* Project demo video: load on open, release on close */
+  var videoModal = document.getElementById('videoModal');
+  var video = document.getElementById('demoVideo');
+  videoModal.addEventListener('show.bs.modal', function (e) {
+    var t = e.relatedTarget;
+    if (!t) return;
+    document.getElementById('videoModalTitle').textContent = t.getAttribute('data-title');
+    video.src = t.getAttribute('data-video');
+  });
+  videoModal.addEventListener('shown.bs.modal', function () {
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+  videoModal.addEventListener('hidden.bs.modal', function () {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  });
+
+  /* Clipboard + toast */
+  var toastEl = document.getElementById('copyToast');
+  function toast(msg) {
+    document.getElementById('copyToastBody').textContent = msg;
+    bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 2500 }).show();
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) {}
+    ta.remove();
+    return ok;
+  }
+  document.getElementById('copyEmailBtn').addEventListener('click', function () {
+    copyText(EMAIL).then(function (ok) { toast(ok ? 'Email copied' : 'Copy failed. Select the address and copy it by hand'); });
+  });
+
+  /* Contact form: validate, then open the visitor's email app */
+  var form = document.getElementById('contactForm');
+  var copyMsgBtn = document.getElementById('copyMsgBtn');
+  var lastMessage = '';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+    var name = form.elements.name.value.trim();
+    var tel = form.elements.tel.value.trim();
+    var msg = form.elements.msg.value.trim();
+    lastMessage = msg + '\n\nFrom: ' + name + (tel ? '\nNumber: ' + tel : '');
+    copyMsgBtn.hidden = false;
+    document.getElementById('formFeedback').hidden = false;
+    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Portfolio message from ' + name) + '&body=' + encodeURIComponent(lastMessage);
+  });
+  copyMsgBtn.addEventListener('click', function () {
+    copyText(lastMessage).then(function (ok) { toast(ok ? 'Message copied' : 'Copy failed. Select the text and copy it by hand'); });
+  });
+})();
+</script>
+</body>
+</html>
