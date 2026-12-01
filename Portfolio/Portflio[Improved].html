@@ -91,9 +91,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
   --bs-btn-color: #131211;
   --bs-btn-bg: var(--ink-text);
   --bs-btn-border-color: var(--ink-text);
-  --bs-btn-hover-color: var(--ink-text);
-  --bs-btn-hover-bg: var(--crimson);
-  --bs-btn-hover-border-color: var(--crimson);
+  --bs-btn-hover-color: #131211;
+  --bs-btn-hover-bg: var(--ink-text);
+  --bs-btn-hover-border-color: var(--ink-text);
   --bs-btn-active-color: var(--ink-text);
   --bs-btn-active-bg: #5e1010;
   --bs-btn-active-border-color: #5e1010;
@@ -103,14 +103,19 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
   --bs-btn-color: var(--ink-text);
   --bs-btn-border-color: var(--line-strong);
   --bs-btn-hover-color: var(--ink-text);
-  --bs-btn-hover-bg: var(--ink-raised);
-  --bs-btn-hover-border-color: rgba(242, 237, 228, 0.5);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: var(--line-strong);
   --bs-btn-active-color: var(--ink-text);
   --bs-btn-active-bg: var(--ink-raised);
   --bs-btn-active-border-color: rgba(242, 237, 228, 0.5);
   --bs-btn-focus-shadow-rgb: 224, 122, 115;
 }
-.btn:active { transform: scale(0.98); }
+.btn { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 160ms var(--ease); }
+.btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-light { --bs-btn-hover-color: var(--ink-text); --bs-btn-hover-bg: var(--crimson); --bs-btn-hover-border-color: var(--crimson); }
+  .btn-outline-light { --bs-btn-hover-bg: var(--ink-raised); --bs-btn-hover-border-color: rgba(242, 237, 228, 0.5); }
+}
 .btn-touch { min-height: 44px; display: inline-flex; align-items: center; }
 
 /* ============================================================
@@ -149,8 +154,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
 .navbar-toggler { min-width: 44px; min-height: 44px; }
 .navbar-nav .nav-link.btn { padding: 0.375rem 0.875rem; text-decoration: none; background-color: var(--bs-btn-bg); border: var(--bs-btn-border-width) solid var(--bs-btn-border-color); }
 .navbar-nav .nav-link.btn-light { color: #131211; }
-.navbar-nav .nav-link.btn-light:hover,
 .navbar-nav .nav-link.btn-light.active { color: var(--ink-text); background-color: var(--crimson); border-color: var(--crimson); }
+@media (hover: hover) and (pointer: fine) {
+  .navbar-nav .nav-link.btn-light:hover { color: var(--ink-text); background-color: var(--crimson); border-color: var(--crimson); }
+}
 @media (max-width: 767.98px) {
   .navbar-collapse { padding-bottom: 1rem; }
   .navbar-nav .nav-link { min-height: 44px; display: flex; align-items: center; }
@@ -194,18 +201,37 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
   background: var(--ink-deep); border: 1px solid var(--line); border-radius: 0.5rem; overflow: hidden;
 }
 .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-button.thumb { cursor: pointer; transition: border-color 150ms var(--ease); }
-button.thumb:hover { border-color: var(--line-strong); }
+.thumb img { transition: transform 600ms var(--ease); }
+button.thumb { cursor: pointer; transition: border-color 200ms var(--ease), transform 200ms var(--ease); }
+button.thumb:active { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) {
+  button.thumb:hover { border-color: var(--line-strong); }
+  button.thumb:hover img { transform: scale(1.03); }
+}
 .play-badge {
   position: absolute; right: 1rem; bottom: 1rem;
   display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.875rem;
   background: var(--ink-text); color: #131211; border-radius: 0.375rem;
   font-size: 0.875rem; font-weight: 500;
-  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  transition: background-color 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease);
 }
-button.thumb:hover .play-badge { background: var(--crimson); color: var(--ink-text); }
+@media (hover: hover) and (pointer: fine) {
+  button.thumb:hover .play-badge { background: var(--crimson); color: var(--ink-text); transform: translateY(-2px); }
+}
 .project-title { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; margin-bottom: 0.75rem; }
 .project-tag { font-size: 0.875rem; color: var(--ink-muted); margin-bottom: 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html.has-io .project .col-lg-7,
+  html.has-io .project .col-lg-5 > * {
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+  }
+  html.has-io .project.is-in .col-lg-7,
+  html.has-io .project.is-in .col-lg-5 > * { opacity: 1; transform: none; }
+  html.has-io .project .col-lg-5 > :nth-child(1) { transition-delay: 80ms; }
+  html.has-io .project .col-lg-5 > :nth-child(2) { transition-delay: 140ms; }
+  html.has-io .project .col-lg-5 > :nth-child(3) { transition-delay: 180ms; }
+}
 
 /* ============================================================
    About: the one light surface on the page
@@ -273,7 +299,7 @@ button.thumb:hover .play-badge { background: var(--crimson); color: var(--ink-te
   --bs-list-group-border-color: var(--line);
   --bs-list-group-action-color: var(--ink-text);
   --bs-list-group-action-hover-color: var(--ink-text);
-  --bs-list-group-action-hover-bg: var(--ink-surface);
+  --bs-list-group-action-hover-bg: transparent;
   --bs-list-group-action-active-color: var(--ink-text);
   --bs-list-group-action-active-bg: var(--ink-raised);
   --bs-list-group-item-padding-y: 1.5rem;
@@ -281,6 +307,7 @@ button.thumb:hover .play-badge { background: var(--crimson); color: var(--ink-te
   border-bottom: 1px solid var(--line);
 }
 .ledger .list-group-item { transition: background-color 150ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .ledger { --bs-list-group-action-hover-bg: var(--ink-surface); } }
 .ledger h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.25rem; }
 .ledger p { margin: 0; color: var(--ink-text-2); }
 .ledger .when { font-size: 0.9375rem; color: var(--ink-muted); }
@@ -294,12 +321,12 @@ button.thumb:hover .play-badge { background: var(--crimson); color: var(--ink-te
   line-height: 1.1; padding-block: 0.5rem; color: var(--ink-text); text-decoration: none; word-break: break-word;
   transition: color 150ms var(--ease);
 }
-.email-link:hover { color: var(--crimson-text); }
+@media (hover: hover) and (pointer: fine) { .email-link:hover { color: var(--crimson-text); } }
 .contact-list { list-style: none; margin: 2rem 0 0; padding: 0; }
 .contact-list li { display: flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; border-top: 1px solid var(--line); }
 .contact-list li:last-child { border-bottom: 1px solid var(--line); }
 .contact-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-text); text-decoration: none; transition: color 150ms var(--ease); }
-.contact-list a:hover { color: var(--crimson-text); }
+@media (hover: hover) and (pointer: fine) { .contact-list a:hover { color: var(--crimson-text); } }
 .contact-list i { width: 1.25rem; text-align: center; color: var(--ink-muted); }
 .form-label { font-size: 0.875rem; font-weight: 500; color: var(--ink-text-2); }
 .form-control {
@@ -327,21 +354,23 @@ textarea.form-control { min-height: 8.5rem; }
 .modal-title { font-family: var(--font-display); font-size: 1.5rem; }
 .achieve-photo { display: block; width: 100%; max-height: 68vh; object-fit: contain; background: var(--ink-deep); }
 .photo-close { width: 2.5rem; height: 2.5rem; padding: 0; opacity: 1; filter: none; border-radius: 0.5rem; background: rgba(13, 12, 12, 0.78) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / 0.875rem auto no-repeat; }
-.photo-close:hover { background-color: var(--crimson); }
+@media (hover: hover) and (pointer: fine) { .photo-close:hover { background-color: var(--crimson); } }
 .achieve-caption { padding: 1.25rem 1.5rem 1.5rem; }
 .achieve-caption h3 { font-size: 1.5rem; margin-bottom: 0.25rem; }
 .achieve-caption p { margin: 0; color: var(--ink-text-2); }
 .toast { --bs-toast-bg: var(--ink-raised); --bs-toast-color: var(--ink-text); --bs-toast-border-color: var(--line); }
 footer { background: var(--ink-deep); border-top: 1px solid var(--line); padding-block: 2rem; font-size: 0.9375rem; color: var(--ink-muted); }
 footer a { display: inline-block; padding-block: 0.75rem; color: var(--ink-text); text-decoration: none; }
-footer a:hover { color: var(--crimson-text); }
+@media (hover: hover) and (pointer: fine) { footer a:hover { color: var(--crimson-text); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 1ms !important; }
+  button.thumb:hover img, button.thumb:hover .play-badge { transform: none; }
 }
 </style>
 <noscript><style>.loader { display: none; } .rise { opacity: 1 !important; animation: none !important; }</style></noscript>
+<script>if ('IntersectionObserver' in window) document.documentElement.classList.add('has-io');</script>
 </head>
 
 <body data-bs-spy="scroll" data-bs-target="#navLinks" data-bs-root-margin="-72px 0px -60% 0px" tabindex="0">
@@ -726,6 +755,19 @@ footer a:hover { color: var(--crimson-text); }
 (function () {
   var EMAIL = 'Ehrnellg@gmail.com';
 
+  /* Project rows: reveal once, after the loader has left */
+  function revealRows() {
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
+    document.querySelectorAll('.project').forEach(function (r) { io.observe(r); });
+  }
+
   /* Loader: hide once the page has loaded, then start the hero entrance */
   var loader = document.getElementById('loader');
   var done = false;
@@ -734,6 +776,7 @@ footer a:hover { color: var(--crimson-text); }
     done = true;
     loader.classList.add('is-hidden');
     document.body.classList.add('is-ready');
+    revealRows();
     setTimeout(function () { loader.remove(); }, 450);
   }
   window.addEventListener('load', function () { setTimeout(finish, 250); });
