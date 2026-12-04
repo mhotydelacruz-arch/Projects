@@ -1,0 +1,107 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: #131211; color: #f2ede4; font-family: Inter, system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid #e07a73; outline-offset: 3px; }
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- Photo stack ---------- */
+.layer {
+  position: absolute;
+  pointer-events: none;
+  translate: var(--x, 0px) var(--y, 0px);
+}
+img.layer {
+  left: -3%;
+  top: -3%;
+  width: 106%;
+  height: 106%;
+  object-fit: cover;
+  object-position: center bottom;   /* change if your photo crops badly */
+}
+.layer-back    { z-index: 1; }
+.word          { z-index: 2; top: 16%; left: 6%; width: 88%; }
+.layer-subject { z-index: 3; }
+.layer-front   { z-index: 4; }
+
+.word svg { display: block; width: 100%; height: auto; overflow: visible; }
+.word text { font: 800 200px Inter, system-ui, sans-serif; fill: #f2ede4; }
+
+/* Darkens top and bottom so text stays readable on any photo */
+.shade {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: linear-gradient(rgba(13,12,12,.55), transparent 22%, transparent 65%, rgba(13,12,12,.7));
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: absolute; z-index: 10; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 7%;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+.brand img { width: 32px; height: 32px; object-fit: contain; }
+.menu { display: flex; gap: 32px; font-size: .9rem; }
+.menu a { display: inline-block; padding: 10px 0; opacity: .75; transition: opacity .2s; }
+.menu a:hover, .menu a[aria-current] { opacity: 1; }
+.menu a[aria-current] { font-weight: 600; }
+.menu-btn { display: none; }
+
+/* ---------- Hero content ---------- */
+.intro {
+  position: absolute; z-index: 6; left: 50%; bottom: 14%;
+  translate: -50% 0; width: min(90%, 520px);
+  display: grid; justify-items: center; gap: 18px; text-align: center;
+  text-shadow: 0 1px 12px rgba(0,0,0,.7);
+}
+.pill {
+  padding: 16px 36px; border: 2px solid #f2ede4; border-radius: 999px;
+  font-weight: 600; text-transform: uppercase; font-size: .9rem; text-shadow: none;
+  transition: background .2s, color .2s;
+}
+.pill:hover { background: #f2ede4; color: #131211; }
+
+.scroll-cue {
+  position: absolute; z-index: 6; left: 7%; bottom: 32px;
+  writing-mode: vertical-rl; rotate: 180deg;
+  display: flex; align-items: center; gap: 12px;
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .1em;
+}
+.scroll-cue::before { content: ""; width: 1px; height: 100px; background: currentColor; }
+
+.socials {
+  position: absolute; z-index: 6; right: 7%; bottom: 32px;
+  display: flex; gap: 22px; font-size: .85rem;
+}
+.socials a { display: inline-block; padding: 10px 0; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .menu-btn {
+    display: block; min-height: 44px; padding: 0 16px;
+    background: rgba(13,12,12,.6); color: inherit; font: inherit;
+    border: 1px solid rgba(242,237,228,.4); border-radius: 8px;
+  }
+  .menu {
+    display: none; position: absolute; top: 80px; left: 7%; right: 7%;
+    flex-direction: column; gap: 0; padding: 8px 20px;
+    background: #1a1816; border-radius: 12px;
+  }
+  .menu.open { display: flex; }
+  .word { top: 38%; left: 5%; width: 90%; }
+  .word text { font-size: 230px; }
+  .word svg { transform: scaleY(1.6); }
+  img.layer-subject { top: 12%; height: 91%; }
+  .intro { bottom: 17%; }
+  .scroll-cue { display: none; }
+  .socials { right: 0; left: 0; justify-content: center; bottom: 20px; }
+}
