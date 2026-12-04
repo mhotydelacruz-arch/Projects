@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ehrnell Dela Cruz | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero" id="top">
+
+    <!-- ===== PHOTO STACK (back to front) =====
+         To use your own photo, replace everything inside src="..."
+         Example: src="./Mga Larawan/my-cutout.png"
+         data-depth = how far the layer moves (bigger = feels closer) -->
+
+    <!-- 1. BACKGROUND: any wide photo (JPG is fine) -->
+    <img class="layer layer-back" data-depth="6" alt="" src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201600%20900%27%20preserveAspectRatio=%27xMidYMax%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27g%27%20x1=%270%27%20y1=%270%27%20x2=%270%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23171521%27/%3E%3Cstop%20offset=%27.6%27%20stop-color=%27%234a2a35%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%239a5a50%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%271600%27%20height=%27900%27%20fill=%27url%28%23g%29%27/%3E%3C/svg%3E">
+
+    <!-- 2. BIG WORD: sits behind the subject -->
+    <h1 class="layer word" data-depth="12">
+      <svg viewBox="0 0 1000 180" role="img" aria-label="Portfolio">
+        <text x="0" y="158" textLength="1000" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
+      </svg>
+    </h1>
+
+    <!-- 3. SUBJECT: transparent PNG or WebP (background removed) -->
+    <img class="layer layer-subject" data-depth="18" alt="" src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201600%20900%27%20preserveAspectRatio=%27xMidYMax%20slice%27%3E%3Cpath%20fill=%27%232b2430%27%20d=%27M0%20790%20270%20640%20420%20670%20800%20300%201180%20660%201340%20610%201600%20760V900H0Z%27/%3E%3Cpath%20fill=%27%23b9a9ae%27%20d=%27M800%20300%20945%20437%20880%20420%20842%20470%20790%20425%20735%20465%20710%20430%20650%20446Z%27/%3E%3C/svg%3E">
+
+    <!-- 4. FRONT: optional transparent PNG. Delete if not needed -->
+    <img class="layer layer-front" data-depth="30" alt="" src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201600%20900%27%20preserveAspectRatio=%27xMidYMax%20slice%27%3E%3Cpath%20fill=%27%23131211%27%20d=%27M0%20740Q220%20670%20430%20770T850%20800Q1100%20720%201290%20760T1600%20720V900H0Z%27/%3E%3C/svg%3E">
+
+    <div class="shade"></div>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top">
+        <img src="./Mga Larawan/LOWGOW .png" alt="" onerror="this.remove()">
+        Ehrnell Dela Cruz
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="menu" id="menu">
+        <li><a href="#top" aria-current="page">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="intro">
+      <p>Aspiring Solutions Architect and Cloud Architect</p>
+      <a class="pill" href="#projects">View projects</a>
+    </div>
+
+    <a class="scroll-cue" href="#projects"><span>Scroll down</span></a>
+
+    <ul class="socials">
+      <li><a href="https://www.instagram.com/irl_ehrnie/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="mailto:Ehrnellg@gmail.com">Email</a></li>
+    </ul>
+  </header>
+
+  <script src="script.js"></script>
+</body>
+</html>
