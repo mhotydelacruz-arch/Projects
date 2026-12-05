@@ -287,7 +287,7 @@ PAGES.home = () => {
   $("#regions").innerHTML = REGIONS.map(r => `<a class="chip" href="#/shop?region=${encodeURIComponent(r)}">${r}</a>`).join("");
   $("#groups").innerHTML = GROUPS.map(g => `<a class="chip chip-green" href="#/community?group=${g}">${g}</a>`).join("");
   $("#featured").innerHTML = ["mang-rodel", "ate-dina", "kuya-ambo"].map(k => { const f = fm(k);
-    return `<a href="#/community?id=${f.community}" class="card p-5 block hover:shadow-md transition"><div class="flex items-center gap-3"><span class="w-12 h-12 rounded-full bg-tint text-green font-bold grid place-items-center">${initials(f.name)}</span><div><b>${f.name}</b><div class="text-xs text-muted">${f.town}, ${f.province}</div></div></div><span class="chip chip-green mt-3 !min-h-[28px] text-xs">${f.group}</span><p class="mt-4 text-green font-semibold text-sm">Read the community story →</p></a>`; }).join("");
+    return `<a href="#/community?id=${f.community}" class="card p-5 block hover:border-green transition-colors"><div class="flex items-center gap-3"><span class="w-12 h-12 rounded-full bg-tint text-green font-bold grid place-items-center">${initials(f.name)}</span><div><b>${f.name}</b><div class="text-xs text-muted">${f.town}, ${f.province}</div></div></div><span class="chip chip-green mt-3 !min-h-[28px] text-xs">${f.group}</span><p class="mt-4 text-green font-semibold text-sm">Read the community story →</p></a>`; }).join("");
 };
 
 /* ----- Shop (cards) and Shop table share filters, cart panel, paging ----- */
@@ -347,7 +347,7 @@ PAGES.product = () => {
   $("#p-desc").textContent = p.desc; $("#p-unit").textContent = p.unit === "kilo" ? "(kg)" : "";
   $("#p-ini").textContent = initials(f.name); $("#p-farmer").textContent = f.name; $("#p-place").textContent = `Farm in ${f.town}, ${f.province} · ${f.group}`;
   $("#profile").href = "#/community?id=" + f.community;
-  $("#reviews").innerHTML = REVIEWS.map(([n, s, t]) => `<div class="card px-4 py-3"><b class="text-brown"><span class="tracking-wider">${stars(s)}</span> ${n}</b><p class="mt-1">${t}</p></div>`).join("");
+  $("#reviews").innerHTML = REVIEWS.map(([n, s, t]) => `<div class="card px-4 py-3"><b class="text-brown"><span>${stars(s)}</span> ${n}</b><p class="mt-1">${t}</p></div>`).join("");
   const q = $("#qty"); $("#minus").onclick = () => q.value = Math.max(1, (+q.value || 1) - 1); $("#plus").onclick = () => q.value = Math.min(p.stock || 99, (+q.value || 1) + 1);
   const add = $("#add"); if (out) { add.disabled = true; add.textContent = "Sold out"; }
   add.onclick = () => { Cart.add(p.id, +q.value || 1); location.hash = "#/checkout"; };

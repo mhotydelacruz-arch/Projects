@@ -71,7 +71,7 @@ input[type=range] { accent-color: #2E7D32; width: 100%; }
 .badge-Confirmed { background: #E3EAF7; color: #1f3f7a; }
 .badge-Completed { background: #E8F3E8; color: #1f5e24; }
 
-#toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(20px); background: #2B2118; color: #fff; padding: 12px 18px; border-radius: 10px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s; z-index: 100; max-width: 90vw; }
+#toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(20px); background: #2B2118; color: #fff; padding: 12px 18px; border-radius: 10px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 100; max-width: 90vw; }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 .product-img { aspect-ratio: 4/3; object-fit: cover; width: 100%; background: #E8F3E8; display: block; }
@@ -87,3 +87,6 @@ th.sortable { cursor: pointer; user-select: none; }
 
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #EF8D1F; outline-offset: 2px; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+td, .qty, .badge, .tnum { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
