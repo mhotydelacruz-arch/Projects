@@ -4,41 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ehrnell Dela Cruz | Portfolio</title>
+  <meta name="description" content="Portfolio of Ehrnell G. Dela Cruz, BS Information Systems student at La Verdad Christian College.">
+    <meta name="theme-color" content="#131211">
+  <meta property="og:title" content="Ehrnell Dela Cruz | Portfolio">
+  <meta property="og:description" content="BS Information Systems student building Python, Java, web interfaces and database systems.">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="hero" id="top">
-
-    <!-- ===== PHOTO STACK (back to front) =====
-         To use your own photo, replace everything inside src="..."
-         Example: src="./Mga Larawan/my-cutout.png"
-         data-depth = how far the layer moves (bigger = feels closer) -->
-
-    <!-- 1. BACKGROUND: any wide photo (JPG is fine) -->
-    <img class="layer layer-back" data-depth="6" alt="" src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201600%20900%27%20preserveAspectRatio=%27xMidYMax%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27g%27%20x1=%270%27%20y1=%270%27%20x2=%270%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23171521%27/%3E%3Cstop%20offset=%27.6%27%20stop-color=%27%234a2a35%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%239a5a50%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%271600%27%20height=%27900%27%20fill=%27url%28%23g%29%27/%3E%3C/svg%3E">
-
-    <!-- 2. BIG WORD: sits behind the subject -->
-    <h1 class="layer word" data-depth="12">
-      <svg viewBox="0 0 1000 180" role="img" aria-label="Portfolio">
-        <text x="0" y="158" textLength="1000" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
-      </svg>
-    </h1>
-
-    <!-- 3. SUBJECT: transparent PNG or WebP (background removed) -->
-    <img class="layer layer-subject" data-depth="18" alt="" src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201600%20900%27%20preserveAspectRatio=%27xMidYMax%20slice%27%3E%3Cpath%20fill=%27%232b2430%27%20d=%27M0%20790%20270%20640%20420%20670%20800%20300%201180%20660%201340%20610%201600%20760V900H0Z%27/%3E%3Cpath%20fill=%27%23b9a9ae%27%20d=%27M800%20300%20945%20437%20880%20420%20842%20470%20790%20425%20735%20465%20710%20430%20650%20446Z%27/%3E%3C/svg%3E">
-
-    <!-- 4. FRONT: optional transparent PNG. Delete if not needed -->
-    <img class="layer layer-front" data-depth="30" alt="" src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201600%20900%27%20preserveAspectRatio=%27xMidYMax%20slice%27%3E%3Cpath%20fill=%27%23131211%27%20d=%27M0%20740Q220%20670%20430%20770T850%20800Q1100%20720%201290%20760T1600%20720V900H0Z%27/%3E%3C/svg%3E">
-
-    <div class="shade"></div>
-
+  <a class="skip" href="#main">Skip to content</a>
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="#top">
-        <img src="./Mga Larawan/LOWGOW .png" alt="" onerror="this.remove()">
-        Ehrnell Dela Cruz
+        <img src="./Mga Larawan/LOWGOW .png" alt="">
+        <span>Ehrnell Dela Cruz</span>
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <ul class="menu" id="menu">
@@ -50,20 +32,142 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+  <header class="hero" id="top">
+
+    <!-- LAYER 1: background. Replace assets/background.svg with your photo -->
+    <img class="layer layer-bg" data-depth="8" src="assets/background.svg" alt="">
+
+    <!-- LAYER 2: giant title -->
+    <h1 class="title" data-depth="16">
+      <span class="sr-only">Portfolio of Ehrnell Dela Cruz</span>
+      <svg viewBox="0 0 1000 200" aria-hidden="true">
+        <text x="0" y="190" textLength="1000" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
+      </svg>
+    </h1>
+
+    <!-- LAYER 3: cut-out. Replace assets/foreground.svg with a transparent PNG -->
+    <img class="layer layer-fg" data-depth="26" src="assets/foreground.svg" alt="">
+
+    <div class="shade"></div>
+
+    <!-- LAYER 4: content -->
 
     <div class="intro">
       <p>Aspiring Solutions Architect and Cloud Architect</p>
       <a class="pill" href="#projects">View projects</a>
     </div>
 
-    <a class="scroll-cue" href="#projects"><span>Scroll down</span></a>
+    <a class="learn" href="#projects"><span>Learn more</span></a>
 
-    <ul class="socials">
+    <ul class="social">
       <li><a href="https://www.instagram.com/irl_ehrnie/" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="mailto:Ehrnellg@gmail.com">Email</a></li>
     </ul>
   </header>
 
-  <script src="script.js"></script>
+  <main id="main">
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <article class="project">
+        <button type="button" class="thumb" data-video="./Mga Bidyow/PYQiuz Game.mp4" data-title="Terminal-Based Programming Quiz" aria-label="Watch the Terminal-Based Programming Quiz demo"><img src="./Mga Larawan/Larawan_9.png" alt="" loading="lazy"><span class="play">Watch demo</span></button>
+        <div><h3>Terminal-Based Programming Quiz</h3><p>A multi-stage programming quiz that runs interactively in the terminal.</p><p class="tag">Python</p></div>
+      </article>
+      <article class="project">
+        <button type="button" class="thumb" data-video="./Mga Bidyow/Dice Game.mp4" data-title="Terminal-Based Dice Game" aria-label="Watch the Terminal-Based Dice Game demo"><img src="./Mga Larawan/Larawan_10.png" alt="" loading="lazy"><span class="play">Watch demo</span></button>
+        <div><h3>Terminal-Based Dice Game</h3><p>A turn-based dice game for the terminal, played against a simulated opponent.</p><p class="tag">Java</p></div>
+      </article>
+      <article class="project">
+        <div class="thumb"><img src="./Mga Larawan/Larawan_1.png" alt="Screenshot of the personal portfolio project" loading="lazy"></div>
+        <div><h3>Personal Portfolio</h3><p>A portfolio site built with semantic HTML, CSS and JavaScript.</p><p class="tag">HTML, CSS, JavaScript</p></div>
+      </article>
+    </section>
+
+    <section id="about" class="section">
+      <div class="about">
+        <div class="about-text">
+          <h2>About</h2>
+          <p class="statement">I enjoy breaking complex problems down into clean blueprints before writing a single line of code.</p>
+          <p>Right now I am building strong fundamentals across Python, Java, web interfaces and database design, on my path toward becoming a solutions and cloud architect.</p>
+          <dl><div><dt>Course</dt><dd>Bachelor of Science in Information Systems</dd></div><div><dt>School</dt><dd>La Verdad Christian College</dd></div><div><dt>Location</dt><dd>Mexico, Pampanga</dd></div><div><dt>Birthday</dt><dd>February 1, 2007</dd></div><div><dt>Currently</dt><dd>Learning, practicing and building projects to sharpen my skills</dd></div></dl>
+        </div>
+        <img src="./Mga Larawan/Larawan_1.5.png" alt="Ehrnell G. Dela Cruz" loading="lazy">
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <div class="split">
+        <div><p class="sub">How I work</p>
+          <ol class="process">
+            <li><h3>Discover</h3><p>Clarify the system goals, user constraints and reliability targets.</p></li>
+            <li><h3>Define and blueprint</h3><p>Map schemas, service boundaries and interface wireframes.</p></li>
+            <li><h3>Design and model</h3><p>Structure relational tables and clear, legible layouts.</p></li>
+            <li><h3>Develop</h3><p>Write modular Python, Java, SQL and semantic web code.</p></li>
+            <li><h3>Verify and deliver</h3><p>Check edge cases, then deliver a working system.</p></li>
+          </ol>
+        </div>
+        <div>
+          <p class="sub">Technical</p><div class="acc"><details name="technical" open><summary>Python</summary><p>Building CLI tools, automation scripts and structured logic workflows.</p><ul><li>Control flow and modular functions</li><li>Terminal input validation</li><li>Algorithmic problem solving</li></ul></details><details name="technical"><summary>Web programming</summary><p>Building accessible, responsive interfaces with semantic HTML, CSS and JavaScript.</p><ul><li>Semantic markup and readable contrast</li><li>Responsive grid layouts</li><li>Interactive DOM and state</li></ul></details><details name="technical"><summary>Database</summary><p>Designing normalized relational schemas and structured queries for reliable data.</p><ul><li>Entity-relationship modeling</li><li>Primary and foreign key constraints</li><li>SQL querying and indexing</li></ul></details><details name="technical"><summary>Cryptocurrency</summary><p>Exploring decentralized ledgers, cryptographic hashing and consensus mechanisms.</p><ul><li>Public-key cryptography</li><li>Distributed consensus models</li><li>Ledger immutability</li></ul></details></div>
+          <p class="sub">Analytical</p><div class="acc"><details name="analytical" open><summary>Conceptualization</summary><p>Translating abstract requirements into coherent system blueprints before writing code.</p><ul><li>System boundary mapping</li><li>User flow decomposition</li><li>Trade-off analysis</li></ul></details><details name="analytical"><summary>Statistics</summary><p>Interpreting distributions, variance and empirical signals to guide technical decisions.</p><ul><li>Descriptive and inferential analysis</li><li>Probability modeling</li><li>Data-driven evaluation</li></ul></details><details name="analytical"><summary>Communication</summary><p>Explaining technical ideas clearly to peers, instructors and stakeholders.</p><ul><li>Structured documentation</li><li>Technical presentation</li><li>Active collaboration</li></ul></details><details name="analytical"><summary>Literature</summary><p>Studying narrative structure, close reading and precision of written expression.</p><ul><li>Critical text analysis</li><li>Editorial clarity</li><li>Structured argumentation</li></ul></details></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <h2>Achievements</h2>
+      <ul class="awards">
+        <li><button type="button" data-open="grad"><span class="when">S.Y. 2024–2025</span><span><strong>High School Graduate</strong><span>Recognized by the school for outstanding work as a student.</span></span><span class="view">View photo</span></button></li>
+        <li><button type="button" data-open="honors"><span class="when">Senior High School</span><span><strong>With Honors and High Honors</strong><span>Recognized for academic excellence across multiple quarters and semesters.</span></span><span class="view">View photos</span></button></li>
+        <li><button type="button" data-open="immersion"><span class="when">2025</span><span><strong>Work Immersion Awardee</strong><span>Recognized for outstanding performance in Work Immersion.</span></span><span class="view">View photo</span></button></li>
+      </ul>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="split">
+        <div>
+          <h2>Contact</h2>
+          <p>Open to academic collaborations, software prototyping and systems architecture study.</p>
+          <a class="email" href="mailto:Ehrnellg@gmail.com">Ehrnellg@gmail.com</a>
+          <button type="button" class="pill" id="copy-email">Copy email</button>
+          <ul class="contact-list">
+            <li><a href="https://www.instagram.com/irl_ehrnie/" target="_blank" rel="noopener">Instagram: @irl_ehrnie<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><span>Facebook: Ehrnell Gonzales Dela Cruz</span></li>
+            <li><span>Location: Mexico, Pampanga</span></li>
+          </ul>
+        </div>
+        <form id="contact-form">
+          <label>Your name<input name="name" autocomplete="name" required pattern=".*\S.*"></label>
+          <label>Phone number (optional)<input type="tel" name="tel" autocomplete="tel" placeholder="09XX-XXX-XXXX"></label>
+          <label>Message<textarea name="msg" rows="6" required></textarea></label>
+          <div><button class="pill">Send message</button> <button type="button" class="pill" id="copy-msg" hidden>Copy message</button></div>
+          <p id="feedback" hidden>Your email app should open with the message filled in. If it does not, use Copy message and send it to Ehrnellg@gmail.com.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>&copy; 2026 Ehrnell G. Dela Cruz. All rights reserved</span><a href="#top">Back to top</a></footer>
+
+  <dialog id="video" aria-labelledby="video-title">
+    <form method="dialog"><button class="close">Close</button></form>
+    <h2 id="video-title"></h2>
+    <video controls playsinline preload="none"></video>
+  </dialog>
+  <dialog id="grad" aria-labelledby="grad-title">
+    <form method="dialog"><button class="close">Close</button></form>
+    <img src="./Mga Larawan/Diploma.jfif" alt="High school diploma" loading="lazy">
+    <h2 id="grad-title">High School Graduate</h2><p>S.Y. 2024–2025. Recognized by the school for outstanding work as a student.</p>
+  </dialog>
+  <dialog id="honors" aria-labelledby="honors-title">
+    <form method="dialog"><button class="close">Close</button></form>
+    <img src="./Mga Larawan/High honors.jfif" alt="High honors certificate" loading="lazy"><img src="./Mga Larawan/Honors.jfif" alt="Honors certificate" loading="lazy">
+    <h2 id="honors-title">With Honors and High Honors</h2><p>Senior High School. Recognized for academic excellence across multiple quarters and semesters.</p>
+  </dialog>
+  <dialog id="immersion" aria-labelledby="immersion-title">
+    <form method="dialog"><button class="close">Close</button></form>
+    <img src="./Mga Larawan/WI Award.jfif" alt="Work Immersion award" loading="lazy">
+    <h2 id="immersion-title">Work Immersion Awardee</h2><p>2025. Recognized for outstanding performance in Work Immersion.</p>
+  </dialog>
+  <p class="toast" role="status"></p>
 </body>
 </html>
